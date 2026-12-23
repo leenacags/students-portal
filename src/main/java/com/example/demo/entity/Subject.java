@@ -1,8 +1,7 @@
 package com.example.demo.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -11,20 +10,23 @@ import jakarta.persistence.Table;
 public class Subject {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long subjectId;
+    @Column(name = "subject_id", length = 20)
+    private String subjectId;
 
+    @Column(name = "subject_name", nullable = false, length = 100)
     private String subjectName;
 
+    @Column(name = "staff_name", nullable = false, length = 100)
     private String staffName;
 
+    @Column(nullable = false)
     private Integer semester;
 
     protected Subject() {
     }
 
-    public Long getSubjectId() { return subjectId; }
-    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+    public String getSubjectId() { return subjectId; }
+    public void setSubjectId(String subjectId) { this.subjectId = subjectId; }
 
     public String getSubjectName() { return subjectName; }
     public void setSubjectName(String subjectName) { this.subjectName = subjectName; }
