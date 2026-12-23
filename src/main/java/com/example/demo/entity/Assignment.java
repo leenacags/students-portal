@@ -2,6 +2,7 @@ package com.example.demo.entity;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,20 +15,28 @@ public class Assignment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "assignment_id")
     private Long assignmentId;
 
+    @Column(name = "reg_no", nullable = false, length = 20)
     private String regNo;
 
-    private Long subjectId;
+    @Column(name = "subject_id", nullable = false, length = 20)
+    private String subjectId;
 
+    @Column(nullable = false)
     private Integer semester;
 
+    @Column(name = "total_assignments")
     private Integer totalAssignments;
 
+    @Column(name = "completed_assignments")
     private Integer completedAssignments;
 
+    @Column(name = "not_completed_assignments")
     private Integer notCompletedAssignments;
 
+    @Column(precision = 5, scale = 2)
     private BigDecimal mark;
 
     protected Assignment() {
@@ -39,8 +48,8 @@ public class Assignment {
     public String getRegNo() { return regNo; }
     public void setRegNo(String regNo) { this.regNo = regNo; }
 
-    public Long getSubjectId() { return subjectId; }
-    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+    public String getSubjectId() { return subjectId; }
+    public void setSubjectId(String subjectId) { this.subjectId = subjectId; }
 
     public Integer getSemester() { return semester; }
     public void setSemester(Integer semester) { this.semester = semester; }
