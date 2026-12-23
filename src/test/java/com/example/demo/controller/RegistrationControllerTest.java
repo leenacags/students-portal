@@ -2,7 +2,9 @@ package com.example.demo.controller;
 
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -14,8 +16,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.example.demo.config.SecurityConfig;
+import com.example.demo.config.CorsConfig;
 import com.example.demo.config.JwtConfig;
+import com.example.demo.config.SecurityConfig;
 import com.example.demo.entity.User;
 import com.example.demo.exception.ApiExceptionHandler;
 import com.example.demo.exception.EmailAlreadyRegisteredException;
@@ -26,7 +29,7 @@ import com.example.demo.service.UserService;
 @WebMvcTest(value = RegistrationController.class, properties = {
 		"app.security.jwt.secret=MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="
 })
-@Import({SecurityConfig.class, ApiExceptionHandler.class, JwtConfig.class})
+@Import({SecurityConfig.class, CorsConfig.class, ApiExceptionHandler.class, JwtConfig.class})
 class RegistrationControllerTest {
 
 	@Autowired
@@ -37,6 +40,24 @@ class RegistrationControllerTest {
 
 	@MockitoBean
 	private JwtService jwtService;
+
+	@Test
+	void corsPreflightAllowsLocalFrontend() throws Exception {
+		mockMvc.perform(options("/api/auth/login")
+						.header("Origin", "http://localhost:5173")
+						.header("Access-Control-Request-Method", "POST")
+						.header("Access-Control-Request-Headers", "content-type,authorization"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+	}
+
+	@Test
+	void corsPreflightRejectsUnconfiguredOrigin() throws Exception {
+		mockMvc.perform(options("/api/auth/login")
+						.header("Origin", "https://untrusted.example")
+						.header("Access-Control-Request-Method", "POST"))
+				.andExpect(status().isForbidden());
+	}
 
 	@Test
 	void registerIsPublicAndDoesNotReturnPassword() throws Exception {
