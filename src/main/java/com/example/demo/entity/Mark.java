@@ -1,5 +1,8 @@
 package com.example.demo.entity;
 
+import java.math.BigDecimal;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,19 +15,26 @@ public class Mark {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "mark_id")
     private Long markId;
 
+    @Column(name = "reg_no", nullable = false, length = 20)
     private String regNo;
 
-    private Long subjectId;
+    @Column(name = "subject_id", nullable = false, length = 20)
+    private String subjectId;
 
+    @Column(nullable = false)
     private Integer semester;
 
-    private Integer internalMark;
+    @Column(name = "internal_mark", precision = 5, scale = 2)
+    private BigDecimal internalMark;
 
-    private Integer externalMark;
+    @Column(name = "external_mark", precision = 5, scale = 2)
+    private BigDecimal externalMark;
 
-    private Integer totalMarks;
+    @Column(name = "total_marks", precision = 5, scale = 2)
+    private BigDecimal totalMarks;
 
     protected Mark() {
     }
@@ -35,18 +45,18 @@ public class Mark {
     public String getRegNo() { return regNo; }
     public void setRegNo(String regNo) { this.regNo = regNo; }
 
-    public Long getSubjectId() { return subjectId; }
-    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+    public String getSubjectId() { return subjectId; }
+    public void setSubjectId(String subjectId) { this.subjectId = subjectId; }
 
     public Integer getSemester() { return semester; }
     public void setSemester(Integer semester) { this.semester = semester; }
 
-    public Integer getInternalMark() { return internalMark; }
-    public void setInternalMark(Integer internalMark) { this.internalMark = internalMark; }
+    public BigDecimal getInternalMark() { return internalMark; }
+    public void setInternalMark(BigDecimal internalMark) { this.internalMark = internalMark; }
 
-    public Integer getExternalMark() { return externalMark; }
-    public void setExternalMark(Integer externalMark) { this.externalMark = externalMark; }
+    public BigDecimal getExternalMark() { return externalMark; }
+    public void setExternalMark(BigDecimal externalMark) { this.externalMark = externalMark; }
 
-    public Integer getTotalMarks() { return totalMarks; }
-    public void setTotalMarks(Integer totalMarks) { this.totalMarks = totalMarks; }
+    public BigDecimal getTotalMarks() { return totalMarks; }
+    public void setTotalMarks(BigDecimal totalMarks) { this.totalMarks = totalMarks; }
 }
