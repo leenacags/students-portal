@@ -2,6 +2,7 @@ package com.example.demo.entity;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,14 +15,19 @@ public class Attendance {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "attendance_id")
     private Long attendanceId;
 
+    @Column(name = "reg_no", nullable = false, unique = true, length = 20)
     private String regNo;
 
+    @Column(name = "total_days", nullable = false)
     private Integer totalDays;
 
+    @Column(name = "days_present", nullable = false)
     private Integer daysPresent;
 
+    @Column(name = "attendance_percentage", precision = 5, scale = 2)
     private BigDecimal attendancePercentage;
 
     protected Attendance() {
