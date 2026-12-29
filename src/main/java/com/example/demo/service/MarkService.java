@@ -1,4 +1,5 @@
 package com.example.demo.service;
+import java.math.BigDecimal;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +16,7 @@ public class MarkService {
         String reg=r.regNo().trim(), subject=r.subjectId().trim();
         if(repository.existsByRegNoAndSubjectIdAndSemester(reg,subject,r.semester()))
             throw new ResponseStatusException(HttpStatus.CONFLICT,"Marks already exist for this student, subject and semester");
-        return repository.save(new Mark(reg,subject,r.semester(),r.internalMark(),r.externalMark(),r.totalMarks()));
+        BigDecimal totalMarks = r.internalMark().add(r.externalMark());
+        return repository.save(new Mark(reg,subject,r.semester(),r.internalMark(),r.externalMark(),totalMarks));
     }
 }
